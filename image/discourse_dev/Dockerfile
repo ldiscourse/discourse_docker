@@ -9,7 +9,7 @@ FROM $from_tag AS repo-fetcher
 WORKDIR /repo
 RUN chown discourse .
 USER discourse
-RUN git clone https://github.com/discourse/discourse . --depth 1
+RUN git clone https://github.com/ldiscourse/discourse . --depth 1
 
 FROM $from_tag
 

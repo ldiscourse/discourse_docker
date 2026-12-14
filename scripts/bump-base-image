@@ -9,9 +9,9 @@ fi
 
 cd "$(dirname "$0")/.."
 
-VERSION="$version" perl -pi -e 's/^(base_image: *discourse\/base:)2\.0\.\d{8}-\d{4}/${1}$ENV{VERSION}/' templates/*.yml
+VERSION="$version" perl -pi -e 's/^(base_image: *ghcr\.io\/ldiscourse\/base:)2\.0\.\d{8}-\d{4}/${1}$ENV{VERSION}/' templates/*.yml
 
-if ! grep -qF "discourse/base:$version" templates/web.template.yml; then
+if ! grep -qF "ghcr.io/ldiscourse/base:$version" templates/web.template.yml; then
   echo "Could not set base_image in templates/web.template.yml" >&2
   exit 1
 fi

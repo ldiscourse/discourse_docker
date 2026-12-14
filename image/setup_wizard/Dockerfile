@@ -1,4 +1,4 @@
-FROM discourse/ruby:3.4-trixie-slim
+FROM ghcr.io/ldiscourse/ruby:3.4-trixie-slim
 
 # Install system dependencies (curl, nc, lsof needed for network checks)
 # Note: No Docker CLI needed - we use docker-api gem to talk to the socket

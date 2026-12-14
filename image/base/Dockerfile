@@ -6,7 +6,7 @@ ARG RUBY_VERSION=4.0.10
 ARG FROM_DOCKER_IMAGE_TAG=${RUBY_VERSION}-${DEBIAN_RELEASE}-slim
 ARG DATESTAMP=0
 
-FROM discourse/ruby:${FROM_DOCKER_IMAGE_TAG} AS builder
+FROM ghcr.io/ldiscourse/ruby:${FROM_DOCKER_IMAGE_TAG} AS builder
 ARG DATESTAMP
 ARG DEBIAN_RELEASE
 ENV DEBIAN_RELEASE=${DEBIAN_RELEASE}
@@ -45,7 +45,7 @@ FROM builder AS oxipng-builder
 COPY install-oxipng /tmp/install-oxipng
 RUN /tmp/install-oxipng
 
-FROM discourse/ruby:${FROM_DOCKER_IMAGE_TAG} AS discourse-runtime-base
+FROM ghcr.io/ldiscourse/ruby:${FROM_DOCKER_IMAGE_TAG} AS discourse-runtime-base
 ARG DATESTAMP
 ARG DEBIAN_RELEASE
 ARG PG_MAJOR=18
@@ -196,7 +196,7 @@ ARG DISCOURSE_BRANCH=main
 
 # Discourse specific bits
 RUN install -dm 0755 -o discourse -g discourse /var/www/discourse &&\
-    sudo -u discourse git clone --branch $DISCOURSE_BRANCH --filter=tree:0 https://github.com/discourse/discourse.git /var/www/discourse
+    sudo -u discourse git clone --branch $DISCOURSE_BRANCH --filter=tree:0 https://github.com/ldiscourse/discourse.git /var/www/discourse
 
 FROM discourse-slim AS discourse-web-only
 ENV RAILS_ENV=production
