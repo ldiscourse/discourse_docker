@@ -1,4 +1,4 @@
-base_image: ghcr.io/ldiscourse/base:2.0.20261126-1309
+base_image: ghcr.io/ldiscourse/base:2.0.20261214-0736
 params:
   redis_io_threads: "1"
 
