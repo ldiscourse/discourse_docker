@@ -1,4 +1,4 @@
-base_image: ghcr.io/ldiscourse/base:2.0.20261214-0736
+base_image: ghcr.io/ldiscourse/base:2.0.20261219-0429
 params:
   db_synchronous_commit: "off"
   db_shared_buffers: "256MB"
